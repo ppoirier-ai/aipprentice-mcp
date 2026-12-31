@@ -67,11 +67,21 @@ def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def as_dt(value) -> datetime:
+    """Postgres hands back datetime objects, SQLite hands back strings."""
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+    return datetime.fromisoformat(str(value))
+
+
 def sha256(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
-init_db()
+# Schema creation on import is a development convenience. In production the
+# service runs as a role with no DDL rights, by design, so it must not try.
+if (not _db.is_postgres()) or os.environ.get("AIPP_AUTO_MIGRATE") == "1":
+    init_db()
 
 
 # ---------------------------------------------------------------- sessions
@@ -196,7 +206,7 @@ def auth_verify(token: str, response: Response) -> JSONResponse:
         ).fetchone()
         if not row:
             raise HTTPException(status_code=400, detail="link is invalid or already used")
-        if row["expires_at"] < now():
+        if as_dt(row["expires_at"]) < datetime.now(timezone.utc):
             raise HTTPException(status_code=400, detail="link expired, request a new one")
         conn.execute("UPDATE login_tokens SET used_at=? WHERE id=?", (now(), row["id"]))
         cust = conn.execute("SELECT * FROM customers WHERE email=?", (row["email"],)).fetchone()
@@ -264,11 +274,12 @@ def usage(request: Request, days: int = 30, authorization: str | None = Header(d
     since = (datetime.now(timezone.utc) - timedelta(days=max(1, min(days, 365)))).isoformat(timespec="seconds")
     with db() as conn:
         by_tool = conn.execute(
-            "SELECT tool, COUNT(*) n, SUM(ok) ok, ROUND(AVG(ms)) avg_ms FROM usage_events WHERE customer_id=? AND created_at>=? GROUP BY tool ORDER BY n DESC",
+            "SELECT tool, COUNT(*) n, SUM(ok) ok, CAST(COALESCE(AVG(ms),0) AS INTEGER) avg_ms FROM usage_events WHERE customer_id=? AND created_at>=? GROUP BY tool ORDER BY n DESC",
             (cid, since),
         ).fetchall()
+        day_expr = "to_char(created_at, 'YYYY-MM-DD')" if _db.is_postgres() else "substr(created_at,1,10)"
         by_day = conn.execute(
-            "SELECT substr(created_at,1,10) day, COUNT(*) n FROM usage_events WHERE customer_id=? AND created_at>=? GROUP BY day ORDER BY day",
+            f'SELECT {day_expr} AS "day", COUNT(*) n FROM usage_events WHERE customer_id=? AND created_at>=? GROUP BY 1 ORDER BY 1',
             (cid, since),
         ).fetchall()
     return JSONResponse({"window_days": days, "by_tool": [dict(r) for r in by_tool], "by_day": [dict(r) for r in by_day]})

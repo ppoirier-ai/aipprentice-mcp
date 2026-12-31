@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from datetime import date, datetime
 from pathlib import Path
+from decimal import Decimal
 from typing import Any, Iterable
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -20,13 +22,19 @@ SQLITE_SCHEMA = BASE_DIR / "schema.sql"
 
 
 def dsn() -> str | None:
-    value = os.environ.get("DATABASE_URL") or os.environ.get("SUPABASE_DB_URL")
+    # The deployed service sets AIPP_DATABASE_URL to the restricted app role.
+    # Tooling leaves it unset and uses DATABASE_URL (owner) for migrations.
+    value = (
+        os.environ.get("AIPP_DATABASE_URL")
+        or os.environ.get("DATABASE_URL")
+        or os.environ.get("SUPABASE_DB_URL")
+    )
     if value:
         return value
     env_file = Path.home() / ".hermes" / ".env"
     if env_file.exists():
         for line in env_file.read_text(encoding="utf-8").splitlines():
-            if line.startswith(("DATABASE_URL=", "SUPABASE_DB_URL=")):
+            if line.startswith(("DATABASE_URL=", "SUPABASE_DB_URL=", "AIPPRENTICE_SERVICE_DATABASE_URL=")):
                 return line.split("=", 1)[1].strip().strip('"').strip("'")
     return None
 
@@ -36,8 +44,20 @@ def is_postgres() -> bool:
     return bool(target and target.startswith(("postgres://", "postgresql://")))
 
 
+def _portable(value):
+    """Postgres gives datetimes and Decimals; JSON responses need plain types."""
+    if isinstance(value, (datetime, date)):
+        return value.isoformat()
+    if isinstance(value, Decimal):
+        return float(value)
+    return value
+
+
 class Row(dict):
     """Dict with positional access, so both driver styles look the same."""
+
+    def __init__(self, mapping):
+        super().__init__({k: _portable(v) for k, v in dict(mapping).items()})
 
     def __getitem__(self, key):
         if isinstance(key, int):
