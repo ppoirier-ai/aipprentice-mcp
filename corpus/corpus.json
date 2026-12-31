@@ -29,7 +29,7 @@
       "pricing_model": "subscription, tiered by company size and region",
       "free_tier": false,
       "self_host": false,
-      "mcp_server": "unknown",
+      "mcp_server": "known",
       "best_for": "Service businesses that need an accountant-friendly file and bank feeds",
       "cautions": "Regional editions differ in features and tax handling; the US product is not the UK product. Accountant familiarity is the real moat, so switching later is expensive.",
       "confidence": "medium",
@@ -47,7 +47,8 @@
       },
       "primary_markets": [
         "US"
-      ]
+      ],
+      "mcp_source": "https://github.com/intuit/quickbooks-online-mcp-server"
     },
     {
       "id": "xero",
@@ -62,7 +63,7 @@
       "pricing_model": "subscription, tiered by region",
       "free_tier": false,
       "self_host": false,
-      "mcp_server": "unknown",
+      "mcp_server": "known",
       "best_for": "Service businesses whose bookkeeper already lives in Xero",
       "cautions": "US feature depth trails QuickBooks for US-specific tax and payroll workflows.",
       "confidence": "medium",
@@ -82,7 +83,8 @@
         "GB",
         "AU",
         "CA"
-      ]
+      ],
+      "mcp_source": "https://developer.xero.com/documentation/guides/remote-mcp/overview"
     },
     {
       "id": "freshbooks",
@@ -96,7 +98,7 @@
       "pricing_model": "subscription, tiered by billable clients",
       "free_tier": false,
       "self_host": false,
-      "mcp_server": "unknown",
+      "mcp_server": "community",
       "best_for": "Solo service providers who invoice by the hour and want invoicing and expenses together",
       "cautions": "Weaker double-entry depth than QuickBooks or Xero; plan to migrate if you hire or need a real balance sheet.",
       "confidence": "medium",
@@ -113,7 +115,8 @@
       "primary_markets": [
         "US",
         "CA"
-      ]
+      ],
+      "mcp_source": "https://mcp.pipedream.com/app/freshbooks"
     },
     {
       "id": "wave",
@@ -126,7 +129,7 @@
       "pricing_model": "free core accounting, paid payments and payroll",
       "free_tier": true,
       "self_host": false,
-      "mcp_server": "unknown",
+      "mcp_server": "community",
       "best_for": "Pre-revenue and very early one-person businesses in North America",
       "cautions": "Limited country coverage and thin support; the free tier monetizes through payment processing.",
       "confidence": "medium",
@@ -141,7 +144,8 @@
       "primary_markets": [
         "US",
         "CA"
-      ]
+      ],
+      "mcp_source": "https://github.com/oliverames/wave-mcp-server"
     },
     {
       "id": "hubspot",
@@ -156,7 +160,7 @@
       "pricing_model": "free tier then seat and contact-based tiers",
       "free_tier": true,
       "self_host": false,
-      "mcp_server": "community",
+      "mcp_server": "known",
       "best_for": "Founders who want one system for contacts, email and a website before revenue",
       "cautions": "The free tier is a funnel into expensive tiers; costs jump sharply once contacts or seats grow.",
       "confidence": "medium",
@@ -170,7 +174,8 @@
         "GB",
         "CA",
         "AU"
-      ]
+      ],
+      "mcp_source": "https://developers.hubspot.com/mcp"
     },
     {
       "id": "pipedrive",
@@ -185,7 +190,7 @@
       "pricing_model": "subscription per seat, tiered",
       "free_tier": false,
       "self_host": false,
-      "mcp_server": "community",
+      "mcp_server": "known",
       "best_for": "Founders who live in a pipeline view and want sales discipline rather than a marketing suite",
       "cautions": "Marketing and content tooling is bolted on; pair it with a separate sender.",
       "confidence": "medium",
@@ -199,7 +204,8 @@
         "GB",
         "CA",
         "AU"
-      ]
+      ],
+      "mcp_source": "https://www.pipedrive.com/en/features/mcp-server"
     },
     {
       "id": "instantly",
@@ -214,7 +220,7 @@
       "pricing_model": "subscription, usage-limited by sending volume",
       "free_tier": false,
       "self_host": false,
-      "mcp_server": "unknown",
+      "mcp_server": "known",
       "best_for": "Cold outbound at low volume with inbox rotation",
       "cautions": "Deliverability is the constraint, not the software. Warm the domain first; volume without warmup burns the domain.",
       "confidence": "medium",
@@ -228,7 +234,8 @@
         "GB",
         "CA",
         "AU"
-      ]
+      ],
+      "mcp_source": "https://developer.instantly.ai/mcp/introduction"
     },
     {
       "id": "smartlead",
@@ -243,7 +250,7 @@
       "pricing_model": "subscription, usage-limited by sending volume",
       "free_tier": false,
       "self_host": false,
-      "mcp_server": "unknown",
+      "mcp_server": "known",
       "best_for": "Agencies and founders running multiple sending domains with per-client separation",
       "cautions": "More configuration than Instantly; the multi-account features matter only past a few thousand sends a month.",
       "confidence": "medium",
@@ -257,7 +264,8 @@
         "GB",
         "CA",
         "AU"
-      ]
+      ],
+      "mcp_source": "https://api.smartlead.ai/mcp/overview"
     },
     {
       "id": "n8n",
@@ -269,7 +277,7 @@
       "pricing_model": "open source self-hosted, or cloud subscription",
       "free_tier": true,
       "self_host": true,
-      "mcp_server": "community",
+      "mcp_server": "known",
       "best_for": "Founders who want to own the automation and keep it cheap at low volume",
       "cautions": "Self-hosting means you maintain a server and your own backups. Not free in time.",
       "confidence": "high",
@@ -280,7 +288,8 @@
       ],
       "primary_markets": [
         "global"
-      ]
+      ],
+      "mcp_source": "https://docs.n8n.io/connect/connect-to-n8n-mcp-server"
     },
     {
       "id": "make",
@@ -292,7 +301,7 @@
       "pricing_model": "subscription, usage-limited by operations",
       "free_tier": true,
       "self_host": false,
-      "mcp_server": "unknown",
+      "mcp_server": "known",
       "best_for": "Visual scenario building without maintaining infrastructure",
       "cautions": "Per-operation pricing punishes polling loops and high-frequency checks.",
       "confidence": "medium",
@@ -303,7 +312,8 @@
       ],
       "primary_markets": [
         "global"
-      ]
+      ],
+      "mcp_source": "https://developers.make.com/mcp-server"
     },
     {
       "id": "zapier",
@@ -362,7 +372,8 @@
         "GB",
         "CA",
         "AU"
-      ]
+      ],
+      "mcp_source": "https://docs.stripe.com/mcp"
     },
     {
       "id": "wise-business",
@@ -423,7 +434,8 @@
       ],
       "primary_markets": [
         "global"
-      ]
+      ],
+      "mcp_source": "https://developers.notion.com/docs/mcp"
     }
   ],
   "playbooks": [

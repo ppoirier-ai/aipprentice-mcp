@@ -8,8 +8,15 @@
       "description": "Which accounting software a freelancer should pick in the US, UK, Canada or Australia, and why the answer changes by country. Verified dates, real cautions, no invented prices.",
       "h1": "Best accounting software for freelancers, by country",
       "answer": "The software matters less than the accountant who reads the file. Pick the tool your bookkeeper already uses, and only then compare features. In the US that is usually QuickBooks Online, in the UK and Australia usually Xero, and for a first year with almost no revenue a free tier is the rational choice rather than a compromise.",
-      "categories": ["accounting"],
-      "countries": ["US", "GB", "CA", "AU"],
+      "categories": [
+        "accounting"
+      ],
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "AU"
+      ],
       "faq": [
         {
           "q": "QuickBooks or Xero for a freelancer?",
@@ -36,8 +43,15 @@
       "description": "A CRM for one person is not a smaller enterprise CRM. What a solo operator actually needs, the three options worth considering, and the trap in free tiers.",
       "h1": "Best CRM for a one-person business",
       "answer": "A one-person business needs a place where every conversation lives and a next action that survives a busy week. That is one screen, not a pipeline with twelve stages. Pick the lightest tool that holds contacts, notes and a follow-up date, and connect it to your email so nothing has to be retyped.",
-      "categories": ["crm"],
-      "countries": ["US", "GB", "CA", "AU"],
+      "categories": [
+        "crm"
+      ],
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "AU"
+      ],
       "faq": [
         {
           "q": "Do I need a CRM as a solo founder?",
@@ -53,7 +67,7 @@
         },
         {
           "q": "Should the CRM connect to my AI agent?",
-          "a": "Yes, where it can. A CRM that exposes its data to an agent lets you ask what is stale and what to send next without opening the app. In our corpus most CRM entries have only community MCP servers, so expect to wire it yourself."
+          "a": "Yes. Every CRM in our corpus now exposes an MCP server, and HubSpot and Pipedrive publish official ones, so an agent can ask what is stale and draft the next step without you opening the app. Check the permissions scope before you connect: an agent with write access can also delete."
         }
       ]
     },
@@ -64,8 +78,20 @@
       "description": "What a company of one actually needs at 0 to 1, 1 to 10 and 10 to 100: which categories to fill, which to skip, and what breaks at each stage.",
       "h1": "The one-person company stack, by stage",
       "answer": "A solo business does not need a suite, it needs one tool per decision it makes repeatedly. At 0 to 1 that is payments, a place for context and a cheap accounting file. At 1 to 10 it is a CRM, an outreach path and one automation layer. At 10 to 100 it is the same stack with a person or agent taking over the function that breaks first.",
-      "categories": ["accounting", "crm", "outreach", "automation", "payments", "workspace"],
-      "countries": ["US", "GB", "CA", "AU"],
+      "categories": [
+        "accounting",
+        "crm",
+        "outreach",
+        "automation",
+        "payments",
+        "workspace"
+      ],
+      "countries": [
+        "US",
+        "GB",
+        "CA",
+        "AU"
+      ],
       "faq": [
         {
           "q": "How many tools should a one-person business run?",
@@ -81,7 +107,7 @@
         },
         {
           "q": "Do these tools work with an AI agent or MCP?",
-          "a": "Some do. In our corpus, payments and workspace tools have known MCP servers, automation tools have community ones, and most accounting and outreach tools have none yet. That gap is itself a decision input: a tool with no agent interface will always require a human in the loop."
+          "a": "Most do, and the gap is closing fast. As of the December 2026 verification pass, twelve of the fourteen tools in our corpus expose an MCP server and most of those are official: Xero, QuickBooks, HubSpot, Pipedrive, Instantly, Smartlead, Make and n8n. FreshBooks, Wave and Zapier rely on community or third-party servers, and Wise Business has none we could verify. Re-check before you buy, because this changed inside one year."
         }
       ]
     }

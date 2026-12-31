@@ -21,6 +21,7 @@ ROOT = Path(__file__).parent
 SITE = ROOT.parent / "aipprentice"
 OUT = SITE / "stack"
 KNOW = ROOT / "knowledge"
+PAGES_DIR = ROOT / "pages"
 BASE = "https://aipprentice.work"
 TODAY = date.today().isoformat()
 
@@ -40,10 +41,12 @@ NAV = """    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#0a0a0f]/70 b
                 <a href="/stack" class="text-cyan-300">Stack</a>
                 <a href="/guides" class="text-gray-300 hover:text-cyan-300 transition-colors">Guides</a>
                 <a href="/about" class="text-gray-300 hover:text-cyan-300 transition-colors">About</a>
-                <a href="/#consultation" class="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-600 font-semibold text-white">Free task audit</a>
+                <a href="/#connect" class="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-600 font-semibold text-white">Connect your LLM</a>
             </div>
         </nav>
     </header>"""
+
+CONNECT_TEMPLATE = (ROOT / "templates" / "connect_box.html").read_text(encoding="utf-8")
 
 FOOTER = """    <footer class="py-10 px-4 border-t border-gray-800 mt-16">
         <div class="max-w-3xl mx-auto text-sm text-gray-400 flex flex-wrap gap-x-6 gap-y-2 justify-center">
@@ -86,7 +89,7 @@ def tool_card(tool: dict, country: str | None = None) -> str:
                     <p class="text-gray-300 leading-relaxed mb-3">{html.escape(reason)}</p>
                     <p class="text-sm text-gray-400 mb-2"><strong class="text-white">Where it works:</strong> {html.escape(country_label(tool))}</p>
                     <p class="text-sm text-gray-400 mb-2"><strong class="text-white">Pricing model:</strong> {html.escape(tool['pricing_model'])}{' (free tier)' if tool['free_tier'] else ''}</p>
-                    <p class="text-sm text-gray-400 mb-2"><strong class="text-white">Agent access:</strong> {html.escape(mcp_label(tool))}</p>
+                    <p class="text-sm text-gray-400 mb-2"><strong class="text-white">Agent access:</strong> {html.escape(mcp_label(tool))}{f' (<a class="text-cyan-300 underline underline-offset-2" href="{html.escape(tool["mcp_source"])}" rel="noopener">source</a>)' if tool.get("mcp_source") else ''}</p>
                     <p class="text-sm text-gray-400 mb-2"><strong class="text-white">Cautions:</strong> {html.escape(tool['cautions'])}</p>
                     <p class="text-xs text-gray-500 mt-3">Verified {tool['last_verified']} &middot; confidence {tool['confidence']}</p>
                 </article>"""
@@ -127,6 +130,7 @@ def build_page(spec: dict, corpus: dict, knowledge: list[dict]) -> str:
     cats = spec["categories"]
     tools = [t for t in corpus["tools"] if t["category"] in cats]
     faq = spec["faq"]
+    CONNECT_BOX = CONNECT_TEMPLATE.replace("__TOPIC__", cats[0].replace("-", " "))
 
     faq_html = "\n".join(
         f"""                <article class="glass-strong rounded-xl p-6">
@@ -292,12 +296,12 @@ def build_page(spec: dict, corpus: dict, knowledge: list[dict]) -> str:
                 <span>{html.escape(spec['h1'])}</span>
             </nav>
             <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">{html.escape(spec['h1'])}</h1>
-            <p class="text-sm text-gray-400 mb-8">Targets the query "{html.escape(spec['keyword'])}". Reviewed {TODAY}. Editorial guidance, not sponsored placement. <a href="{slug}.md" class="text-cyan-300 underline underline-offset-2">Machine-readable version</a>.</p>
+            <p class="text-sm text-gray-400 mb-8">By Patrick Poirier, reviewed {TODAY}. Every tool entry links its own source. Guidance is editorial, never paid placement. <a href="{slug}.md" class="text-cyan-300 underline underline-offset-2">Machine-readable version</a>.</p>
             <div class="answer-capsule mb-10">
                 <h2 class="text-xl font-bold text-white mb-2">The short answer</h2>
                 <p class="text-gray-200 leading-relaxed">{html.escape(spec['answer'])}</p>
             </div>
-{body}
+{CONNECT_BOX}{body}
             <section class="mt-14">
                 <h2 class="text-2xl font-bold text-white mb-4">Questions</h2>
                 <div class="space-y-4">
@@ -305,9 +309,9 @@ def build_page(spec: dict, corpus: dict, knowledge: list[dict]) -> str:
                 </div>
             </section>
             <section class="answer-capsule mt-10">
-                <h2 class="text-2xl font-bold text-white mb-2">Not sure which applies to you?</h2>
-                <p class="text-gray-200 leading-relaxed mb-4">Book a free 60-minute task audit. We map where your week goes, name the three things to fix first, and tell you whether the apprenticeship fits.</p>
-                <a class="btn-primary glow glow-hover" href="/#consultation">Book a free task audit</a>
+                <h2 class="text-2xl font-bold text-white mb-2">Wrong country, or a tool we have not covered?</h2>
+                <p class="text-gray-200 leading-relaxed mb-4">The corpus is re-verified every week and corrections are welcome. If your case is not covered, ask your connected agent first, then book a 30-minute call with the operator.</p>
+                <a class="btn-primary glow glow-hover" href="/#consultation">Book a 30-minute call</a>
             </section>
         </article>
     </main>
@@ -433,7 +437,10 @@ def main() -> None:
     specs = pages["pages"]
     for spec in specs:
         (OUT / f"{spec['slug']}.html").write_text(build_page(spec, corpus, knowledge), encoding="utf-8")
-        (OUT / f"{spec['slug']}.md").write_text(build_markdown(spec, corpus), encoding="utf-8")
+        md = build_markdown(spec, corpus)
+        (OUT / f"{spec['slug']}.md").write_text(md, encoding="utf-8")
+        PAGES_DIR.mkdir(parents=True, exist_ok=True)
+        (PAGES_DIR / f"{spec['slug']}.md").write_text(md, encoding="utf-8")
     (OUT / "index.html").write_text(build_hub(specs), encoding="utf-8")
     with (KNOW / "index.jsonl").open("w", encoding="utf-8") as fh:
         for row in knowledge:

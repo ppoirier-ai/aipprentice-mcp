@@ -53,6 +53,7 @@ def _slim(tool: dict[str, Any]) -> dict[str, Any]:
         "free_tier": tool["free_tier"],
         "self_host": tool["self_host"],
         "mcp_server": tool["mcp_server"],
+        "mcp_source": tool.get("mcp_source"),
         "best_for": tool["best_for"],
         "cautions": tool["cautions"],
         "confidence": tool["confidence"],
@@ -307,7 +308,9 @@ def search_knowledge(query: str, limit: int = 5) -> dict[str, Any]:
     description="Return the full machine-readable markdown of a published page by slug, for quoting or summarising."
 )
 def get_page(slug: str) -> dict[str, Any]:
-    path = Path(__file__).parent.parent / "aipprentice" / "stack" / f"{slug}.md"
+    path = Path(__file__).parent / "pages" / f"{slug}.md"
+    if not path.exists():
+        path = Path(__file__).parent.parent / "aipprentice" / "stack" / f"{slug}.md"
     if not path.exists():
         slugs = sorted({c["slug"] for c in _chunks()})
         return {"error": f"unknown slug '{slug}'", "available": slugs}
