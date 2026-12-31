@@ -297,7 +297,7 @@ TOOLS = {
 }
 
 
-@app.post("/mcp")
+@app.post("/rpc")
 def call_tool(payload: dict[str, Any], request: Request, authorization: str | None = Header(default=None)) -> JSONResponse:
     if not authorization or not authorization.lower().startswith("bearer "):
         raise HTTPException(status_code=401, detail="bearer token required")
@@ -337,7 +337,16 @@ def call_tool(payload: dict[str, Any], request: Request, authorization: str | No
 
 @app.get("/health")
 def health() -> dict[str, Any]:
-    with db() as conn:
-        customers = conn.execute("SELECT COUNT(*) c FROM customers").fetchone()["c"]
-        tools_called = conn.execute("SELECT COUNT(*) c FROM usage_events").fetchone()["c"]
-    return {"status": "ok", "customers": customers, "tool_calls": tools_called}
+    """Never 500: a deploy without a reachable database still serves /mcp."""
+    try:
+        with db() as conn:
+            customers = conn.execute("SELECT COUNT(*) c FROM customers").fetchone()["c"]
+            tools_called = conn.execute("SELECT COUNT(*) c FROM usage_events").fetchone()["c"]
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "status": "degraded",
+            "database": "unreachable",
+            "error": f"{type(exc).__name__}: {str(exc).splitlines()[0][:120]}",
+            "note": "the MCP endpoint still works with AIPP_STATIC_TOKEN",
+        }
+    return {"status": "ok", "database": "reachable", "customers": customers, "tool_calls": tools_called}

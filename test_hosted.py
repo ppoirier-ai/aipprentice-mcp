@@ -67,16 +67,16 @@ def main() -> int:
         token = r.json()["token"]
         print("5. token issued:", r.status_code, r.json()["token_id"], token[:14] + "..." + token[-4:])
 
-        bad = requests.post(f"{BASE}/mcp", json={"tool": "recommend_stack", "arguments": {}}, timeout=10)
+        bad = requests.post(f"{BASE}/rpc", json={"tool": "recommend_stack", "arguments": {}}, timeout=10)
         print("6. call without token:", bad.status_code)
 
         body = {"tool": "recommend_stack", "arguments": {"niche": "consulting", "country": "GB", "stage": "0-to-1"}}
-        r = requests.post(f"{BASE}/mcp", json=body, headers={"Authorization": f"Bearer {token}"}, timeout=15)
+        r = requests.post(f"{BASE}/rpc", json=body, headers={"Authorization": f"Bearer {token}"}, timeout=15)
         res = r.json()["result"]
         print("7. authed call:", r.status_code, "| picks:", [(s2["category"], s2["tool"]) for s2 in res["stack"]])
 
         body2 = {"tool": "search_knowledge", "arguments": {"query": "xero uk", "limit": 2}}
-        r2 = requests.post(f"{BASE}/mcp", json=body2, headers={"Authorization": f"Bearer {token}"}, timeout=15)
+        r2 = requests.post(f"{BASE}/rpc", json=body2, headers={"Authorization": f"Bearer {token}"}, timeout=15)
         print("8. second tool:", r2.status_code, "| matches:", len(r2.json()["result"]["matches"]))
 
         u = s.get(f"{BASE}/api/usage", timeout=10).json()
@@ -87,7 +87,7 @@ def main() -> int:
         print("10. token list:", [(t["id"], t["prefix"], "revoked" if t["revoked_at"] else "active") for t in toks])
 
         s.post(f"{BASE}/api/tokens/{toks[0]['id']}/revoke", timeout=10)
-        after = requests.post(f"{BASE}/mcp", json=body, headers={"Authorization": f"Bearer {token}"}, timeout=10)
+        after = requests.post(f"{BASE}/rpc", json=body, headers={"Authorization": f"Bearer {token}"}, timeout=10)
         print("11. call after revoke:", after.status_code, after.json().get("detail"))
 
         print("12. final health:", requests.get(f"{BASE}/health", timeout=5).json())

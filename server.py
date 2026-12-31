@@ -12,6 +12,7 @@ Run (stdio, for Claude Desktop / Cursor / Claude Code):
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -261,6 +262,19 @@ def _chunks() -> list[dict[str, Any]]:
     return [json.loads(line) for line in KNOWLEDGE_PATH.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def _query_terms(query: str) -> list[str]:
+    """Words plus a crude stem, so 'invoicing' still finds 'invoice'."""
+    words = [w for w in re.findall(r"[a-z0-9]+", (query or "").lower()) if len(w) > 2]
+    terms: list[str] = []
+    for word in words:
+        terms.append(word)
+        for suffix in ("ing", "ers", "er", "ed", "es", "s"):
+            if word.endswith(suffix) and len(word) - len(suffix) >= 4:
+                terms.append(word[: -len(suffix)])
+                break
+    return terms
+
+
 @server.tool(
     description=(
         "Search the published stack pages and tool facts as text. Use this when the question is about "
@@ -270,11 +284,13 @@ def _chunks() -> list[dict[str, Any]]:
     )
 )
 def search_knowledge(query: str, limit: int = 5) -> dict[str, Any]:
-    terms = [w for w in (query or "").lower().split() if len(w) > 2]
+    terms = _query_terms(query)
     rows = []
     for chunk in _chunks():
         text = chunk["text"].lower()
-        score = sum(text.count(t) for t in terms)
+        score = 0
+        for term in terms:
+            score += len(re.findall(rf"\b{re.escape(term)}", text))
         if score:
             rows.append((score, chunk))
     rows.sort(key=lambda r: -r[0])
