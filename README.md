@@ -59,3 +59,27 @@ Writes `../aipprentice/stack/*.html`, the `.md` twins, `stack/index.html`, `know
 - Seed size: 14 tools, 4 countries, 3 stages, 3 pages. Coverage is the bottleneck, not the code.
 - `search_knowledge` is keyword scoring, which is fine at 35 chunks and needs embeddings past a few hundred.
 - Runs on stdio only. Hosted HTTP with auth is the next step so users do not install anything.
+
+## Hosted layer (accounts, tokens, usage)
+
+Local, tested: magic-link sign in, per-customer API tokens, metered tool calls.
+
+```bash
+python3 test_hosted.py                 # full flow, no external accounts needed
+AIPP_DB=hosted/aipprentice.db uvicorn hosted.auth_service:app --port 8099
+```
+
+Endpoints:
+
+| Route | Purpose |
+|---|---|
+| `POST /auth/request` | email in, magic link out, always 202 |
+| `GET /auth/verify?token=` | single use, sets a signed session cookie |
+| `POST /api/tokens` | issue `aip_live_...`, shown once, stored hashed |
+| `GET /api/tokens` | list with prefix, last use, revoked state |
+| `POST /api/tokens/{id}/revoke` | immediate revocation |
+| `POST /mcp` | bearer token, runs a tool, meters the call |
+| `GET /api/usage` | calls per tool and per day |
+
+Environment: `AIPP_DB`, `AIPP_PUBLIC_BASE`, `AIPP_SESSION_SECRET`, `RESEND_API_KEY`
+(no key means the email is written to `hosted/outbox/` instead of sent).

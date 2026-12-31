@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+hosted/*.db
+hosted/outbox/
