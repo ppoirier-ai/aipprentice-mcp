@@ -1,0 +1,89 @@
+{
+  "generated_by": "build.py from corpus.json, do not hand-edit",
+  "pages": [
+    {
+      "slug": "best-accounting-software-for-freelancers",
+      "keyword": "best accounting software for freelancers",
+      "title": "Best Accounting Software for Freelancers in 2026, by Country",
+      "description": "Which accounting software a freelancer should pick in the US, UK, Canada or Australia, and why the answer changes by country. Verified dates, real cautions, no invented prices.",
+      "h1": "Best accounting software for freelancers, by country",
+      "answer": "The software matters less than the accountant who reads the file. Pick the tool your bookkeeper already uses, and only then compare features. In the US that is usually QuickBooks Online, in the UK and Australia usually Xero, and for a first year with almost no revenue a free tier is the rational choice rather than a compromise.",
+      "categories": ["accounting"],
+      "countries": ["US", "GB", "CA", "AU"],
+      "faq": [
+        {
+          "q": "QuickBooks or Xero for a freelancer?",
+          "a": "It depends on your accountant, not the feature list. QuickBooks Online is the US default and the file most US accountants expect; Xero is the default in the UK, Australia and New Zealand. Switching later is expensive because your accountant's familiarity is the real lock-in."
+        },
+        {
+          "q": "Can I just use a spreadsheet for my first year?",
+          "a": "Yes if revenue is under roughly ten thousand in the year and you are not VAT or sales-tax registered. Move to real software before your first tax filing that includes expenses, assets or international clients, because reconstructing a year in a spreadsheet costs more than the subscription."
+        },
+        {
+          "q": "Is a free accounting tool enough?",
+          "a": "For a pre-revenue or very early one-person business in North America, a free tier can carry you through the first year. The trade is country coverage and support, and free tiers usually monetize through payment processing or payroll."
+        },
+        {
+          "q": "What about payroll and tax handling abroad?",
+          "a": "Regional editions are not interchangeable. The US product is not the UK product, and tax handling, payroll modules and bank feeds differ. Check the local edition before you sign, and ask the accountant who will file your return."
+        }
+      ]
+    },
+    {
+      "slug": "best-crm-for-one-person-business",
+      "keyword": "best crm for one person business",
+      "title": "Best CRM for a One-Person Business in 2026",
+      "description": "A CRM for one person is not a smaller enterprise CRM. What a solo operator actually needs, the three options worth considering, and the trap in free tiers.",
+      "h1": "Best CRM for a one-person business",
+      "answer": "A one-person business needs a place where every conversation lives and a next action that survives a busy week. That is one screen, not a pipeline with twelve stages. Pick the lightest tool that holds contacts, notes and a follow-up date, and connect it to your email so nothing has to be retyped.",
+      "categories": ["crm"],
+      "countries": ["US", "GB", "CA", "AU"],
+      "faq": [
+        {
+          "q": "Do I need a CRM as a solo founder?",
+          "a": "You need a system of record for conversations, which a CRM happens to be. If you talk to fewer than about twenty prospects a month, a structured document can work; the moment you lose track of who you owe a reply to, move to a real CRM."
+        },
+        {
+          "q": "Why not just use my inbox?",
+          "a": "Because the inbox is ordered by arrival, not by opportunity. A CRM orders by next action and keeps the history when a thread goes quiet for a month, which is exactly when solo operators lose deals."
+        },
+        {
+          "q": "What is the trap with free CRM tiers?",
+          "a": "Free tiers are a funnel into per-seat and per-contact pricing. Costs jump once contacts or seats grow, and the data model that made the free tier simple becomes the limit you migrate away from. Check the paid tier pricing before you import anything."
+        },
+        {
+          "q": "Should the CRM connect to my AI agent?",
+          "a": "Yes, where it can. A CRM that exposes its data to an agent lets you ask what is stale and what to send next without opening the app. In our corpus most CRM entries have only community MCP servers, so expect to wire it yourself."
+        }
+      ]
+    },
+    {
+      "slug": "one-person-company-stack",
+      "keyword": "ai tools for one person business",
+      "title": "The One-Person Company Stack, by Stage and Country",
+      "description": "What a company of one actually needs at 0 to 1, 1 to 10 and 10 to 100: which categories to fill, which to skip, and what breaks at each stage.",
+      "h1": "The one-person company stack, by stage",
+      "answer": "A solo business does not need a suite, it needs one tool per decision it makes repeatedly. At 0 to 1 that is payments, a place for context and a cheap accounting file. At 1 to 10 it is a CRM, an outreach path and one automation layer. At 10 to 100 it is the same stack with a person or agent taking over the function that breaks first.",
+      "categories": ["accounting", "crm", "outreach", "automation", "payments", "workspace"],
+      "countries": ["US", "GB", "CA", "AU"],
+      "faq": [
+        {
+          "q": "How many tools should a one-person business run?",
+          "a": "Fewer than you think: one per function you repeat weekly. Every additional tool adds a login, a bill and a place where data can disagree with another tool. Six well-chosen tools run a company of one; twenty is a hobby."
+        },
+        {
+          "q": "Should I self-host my automation?",
+          "a": "Self-hosting is cheaper in cash and more expensive in attention. Do it when you have a server and a backup habit already, otherwise use a hosted automation tool until the volume justifies the maintenance."
+        },
+        {
+          "q": "What breaks first as a solo business grows?",
+          "a": "Delivery. It eats the hours that sales and marketing need, and the founder becomes the bottleneck on quality. The fix is productizing or delegating delivery before adding revenue, not after."
+        },
+        {
+          "q": "Do these tools work with an AI agent or MCP?",
+          "a": "Some do. In our corpus, payments and workspace tools have known MCP servers, automation tools have community ones, and most accounting and outreach tools have none yet. That gap is itself a decision input: a tool with no agent interface will always require a human in the loop."
+        }
+      ]
+    }
+  ]
+}
