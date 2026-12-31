@@ -52,17 +52,15 @@ app = FastAPI(title="AIpprentice accounts", version="0.1.0")
 # ---------------------------------------------------------------- storage
 
 
-def db() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH, timeout=10)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys=ON")
-    return conn
+from . import db as _db  # noqa: E402  (single seam: sqlite locally, Postgres in prod)
+
+
+def db():
+    return _db.connect()
 
 
 def init_db() -> None:
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with db() as conn:
-        conn.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
+    _db.init_db()
 
 
 def now() -> str:
