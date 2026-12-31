@@ -429,6 +429,143 @@ def update_llms(pages_out: list[dict]) -> None:
     llms.write_text(text, encoding="utf-8")
 
 
+HOME_FAQ = [
+    (
+        "What is the AIpprentice corpus?",
+        "A structured, dated record of which tools fit a one-person business, in which country, at which stage: pricing models, regional editions, agent support, cautions and the local quirks. It is public, machine-readable, and re-verified every week.",
+    ),
+    (
+        "How do I connect it to my LLM?",
+        "Clone the repository, install one Python package, register the server with your MCP client (Claude Desktop, Claude Code, Cursor or Codex), then restart the client. Two minutes, no account and no key.",
+    ),
+    (
+        "Why use an agent instead of reading the pages?",
+        "Because the answer depends on three variables at once: your country, your stage and your business model. An agent holds all three and asks the corpus directly, which is faster and less error-prone than reading four guides written for a different market.",
+    ),
+    (
+        "Is this sponsored?",
+        "No. Recommendation logic does not read commissions, every tool entry links its own source, and pages say so in the byline. Some outbound links may pay a commission, which is disclosed where it applies.",
+    ),
+    (
+        "How often is the data updated?",
+        "A verification pass runs every week: it re-reads vendor pricing and documentation pages, changes a field only when it has a source, and re-publishes the pages with a new review date.",
+    ),
+]
+
+
+def build_home(corpus: dict, specs: list[dict]) -> str:
+    template = (ROOT / "templates" / "home.html").read_text(encoding="utf-8")
+    consultation = (ROOT / "templates" / "consultation.html").read_text(encoding="utf-8")
+
+    counts = [
+        (len(corpus["tools"]), "tools documented"),
+        (len(corpus["meta"]["countries"]), "countries"),
+        (len(corpus["playbooks"]), "stages covered"),
+        ("Weekly", "re-verification"),
+    ]
+    counts_html = "\n".join(
+        f"""                    <div class="glass rounded-xl p-5">
+                        <p class="text-3xl font-bold gradient-text">{html.escape(str(n))}</p>
+                        <p class="text-sm text-gray-400 mt-1">{html.escape(label)}</p>
+                    </div>"""
+        for n, label in counts
+    )
+
+    by_cat: dict[str, list[str]] = {}
+    for tool in corpus["tools"]:
+        by_cat.setdefault(tool["category"], []).append(tool["name"])
+    labels = {
+        "accounting": "Accounting",
+        "crm": "CRM",
+        "outreach": "Outreach",
+        "automation": "Automation",
+        "payments": "Payments",
+        "workspace": "Workspace and context",
+    }
+    cats_html = "\n".join(
+        f"""                    <article class="glass-strong rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">{html.escape(labels.get(cat, cat.title()))}</h3>
+                        <p class="text-gray-300 text-sm mb-3">{html.escape(", ".join(sorted(names)))}</p>
+                        <p class="text-xs text-gray-500">{len(names)} documented</p>
+                    </article>"""
+        for cat, names in sorted(by_cat.items())
+    )
+
+    guides_html = "\n".join(
+        f"""                    <article class="glass-strong rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-white mb-2"><a href="/stack/{spec['slug']}" class="hover:text-cyan-300 transition-colors">{html.escape(spec['h1'])}</a></h3>
+                        <p class="text-gray-300 text-sm leading-relaxed mb-3">{html.escape(spec['description'])}</p>
+                        <p class="text-xs text-gray-500">Reviewed {TODAY} &middot; <a href="/stack/{spec['slug']}.md" class="text-cyan-300 underline underline-offset-2">markdown</a></p>
+                    </article>"""
+        for spec in specs
+    )
+
+    faq_html = "\n".join(
+        f"""                    <article class="glass-strong rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">{html.escape(q)}</h3>
+                        <p class="text-gray-300 leading-relaxed">{html.escape(a)}</p>
+                    </article>"""
+        for q, a in HOME_FAQ
+    )
+
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "EducationalOrganization",
+                "@id": f"{BASE}/#organization",
+                "name": "AIpprentice Academy",
+                "url": f"{BASE}/",
+                "description": "An operator corpus for one-person businesses, published as pages and served to AI agents over MCP.",
+            },
+            {
+                "@type": "WebSite",
+                "@id": f"{BASE}/#website",
+                "url": f"{BASE}/",
+                "name": "AIpprentice",
+                "publisher": {"@id": f"{BASE}/#organization"},
+            },
+            {
+                "@type": "Service",
+                "name": "Operator corpus for one-person businesses",
+                "provider": {"@id": f"{BASE}/#organization"},
+                "serviceType": "Tool selection and stage guidance for companies of one",
+                "areaServed": corpus["meta"]["countries"],
+                "description": "Which tools fit a one-person business by country and stage, available as read pages and as an MCP server an AI agent can query.",
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in HOME_FAQ
+                ],
+            },
+        ],
+    }
+
+    title = "Operator corpus for a company of one | AIpprentice"
+    description = (
+        "Which tools fit a one-person business by country and stage, dated and sourced, "
+        "served to Claude, Cursor or Codex over MCP so your agent can answer instead of you reading."
+    )
+
+    out = template
+    for token, value in {
+        "__TITLE__": html.escape(title),
+        "__DESCRIPTION__": html.escape(description),
+        "__JSONLD__": json.dumps(jsonld, indent=2),
+        "__GTAG__": GTAG,
+        "__CONNECT_BOX__": CONNECT_TEMPLATE.replace("__TOPIC__", "CRM"),
+        "__COUNTS__": counts_html,
+        "__CATEGORIES__": cats_html,
+        "__GUIDES__": guides_html,
+        "__FAQ_HTML__": faq_html,
+        "__CONSULTATION__": consultation,
+    }.items():
+        out = out.replace(token, value)
+    return out
+
+
 def main() -> None:
     corpus, pages = load()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -445,6 +582,7 @@ def main() -> None:
     with (KNOW / "index.jsonl").open("w", encoding="utf-8") as fh:
         for row in knowledge:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    (SITE / "index.html").write_text(build_home(corpus, specs), encoding="utf-8")
     update_llms(specs)
     print(f"pages: {len(specs)} | knowledge chunks: {len(knowledge)} | out: {OUT}")
 
