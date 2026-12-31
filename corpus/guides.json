@@ -1,0 +1,520 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "generated": "2026-12-31",
+    "countries": ["US", "GB", "CA", "AU"],
+    "functions": ["marketing", "sales", "software"],
+    "note": "Process guides, not tool lists. Each step names the artifact it produces and the condition that should stop it. Tool choices are framed by the pipeline they serve, and every need carries three options: paid, open source, or build it with an LLM. Clone feasibility is a judgement against a four-test rubric, never a promise."
+  },
+  "rubric": {
+    "title": "Can you clone it with an LLM?",
+    "tests": [
+      {
+        "test": "Is the state just a list plus notes?",
+        "reading": "Yes: cloning is realistic. A table, a form and a weekly review beat most SaaS for one seller. No: the product is a workflow engine and you are underestimating it."
+      },
+      {
+        "test": "Does it sync with the outside world?",
+        "reading": "Email, calendar and bank feeds are where clones die. Two-way sync, deduplication and OAuth renewal are months of work disguised as one afternoon."
+      },
+      {
+        "test": "Does money or identity pass through it?",
+        "reading": "Payments, invoicing, tax, authentication. Buy these. The failure mode is silent, expensive and occasionally legal."
+      },
+      {
+        "test": "Will a second person need permissions?",
+        "reading": "As soon as a freelancer, an assistant or a client needs scoped access, self-built tools lose to anything with roles and an audit trail."
+      }
+    ],
+    "verdict_rule": "All four lean simple: clone it in a day or two and spend the saved money on distribution. Any test leaning hard the other way: buy or self-host, because the cost moves from licence fees to outages nobody can fix at 2am."
+  },
+  "guides": [
+    {
+      "id": "outbound-high-ticket-consulting",
+      "title": "Outbound for high-ticket consulting",
+      "function": "sales",
+      "pipeline": "High-ticket consulting, 5,000 to 20,000 per project, no inbound yet",
+      "audience": "A solo consultant or fractional operator who needs the first five to twenty clients and cannot wait for SEO.",
+      "outcome": "A repeatable weekly motion that produces two to four qualified conversations a week from a named list.",
+      "stages": ["0-to-1"],
+      "countries": ["US", "GB", "CA", "AU"],
+      "reviewed": "2026-12-31",
+      "time_to_first_result": "2 to 4 weeks of consistent weekly volume",
+      "steps": [
+        {
+          "n": 1,
+          "name": "Pick the wedge before the list",
+          "what": "One problem, one buyer title, one trigger event. The wedge is a sentence you can say out loud: I fix X for Y when Z happens. If you cannot fill in Z, you have a topic, not a service.",
+          "artifact": "One-sentence offer plus the three triggers that make a company a fit this month.",
+          "time": "Half a day",
+          "kill": "If you cannot name fifty companies that fit, the wedge is too narrow or you do not know the market yet. Fix that before writing a single message."
+        },
+        {
+          "n": 2,
+          "name": "Build fifty accounts by hand, with a reason each",
+          "what": "Scraped volume is a trap at this size. Fifty accounts with a written reason beats five thousand without. The reason is the sentence you will use in the first line of the email.",
+          "artifact": "A named list: company, buyer, trigger, one sentence of evidence, source link.",
+          "time": "Two evenings",
+          "kill": "If your reason is generic enough to paste onto another company, it is not a reason."
+        },
+        {
+          "n": 3,
+          "name": "Write the first touch as a diagnosis, not a pitch",
+          "what": "Ninety to one hundred and forty words. One specific observation about their business, one hypothesis about the cost of leaving it, one question. No service list, no calendar link in the first touch, no attachment.",
+          "artifact": "Three variants, each tied to one of the triggers.",
+          "time": "One hour",
+          "kill": "If the message would still make sense sent to a different industry, it is a template and it will read like one."
+        },
+        {
+          "n": 4,
+          "name": "Follow up three times with new information",
+          "what": "Day three, day eight, day fourteen. Each follow-up adds something: a relevant example, a number from their own site, a short piece of work you did anyway. Bumping the thread with no new content is how outbound dies.",
+          "artifact": "A cadence with the content of each touch decided in advance.",
+          "time": "Ten minutes per account across two weeks",
+          "kill": "After the fourth touch with no reply, stop. Add them to a thirty-day re-check instead of a fifth message."
+        },
+        {
+          "n": 5,
+          "name": "Run the call as a diagnostic",
+          "what": "Five questions about how the problem shows up today, what they have tried, what it costs, who decides, and what happens if nothing changes. No deck. You are testing whether the problem is expensive enough to act on.",
+          "artifact": "A call note with the five answers and a written recommendation.",
+          "time": "Thirty minutes",
+          "kill": "If you cannot price it by the end of the call, the scope is unclear, not the buyer."
+        },
+        {
+          "n": 6,
+          "name": "Close with one page and a payment link",
+          "what": "A one-page scope: the problem in their words, what you will deliver, what you need from them, start date, price, payment terms. Send it within two hours of the call with a deposit link, not a proposal PDF three days later.",
+          "artifact": "One-page scope plus a deposit invoice.",
+          "time": "Twenty minutes",
+          "kill": "If the scope page runs past one page, you are selling a project you have not designed yet."
+        },
+        {
+          "n": 7,
+          "name": "Track five fields only",
+          "what": "Stage, last touch date, next action date, source, outcome. Every pipeline tool will invite you to model more. At one seller and fifty accounts, the next action date is the entire system.",
+          "artifact": "A weekly list sorted by next action date.",
+          "time": "Five minutes a day",
+          "kill": "If you cannot say today who you owe a reply to, the tooling is not the problem."
+        }
+      ],
+      "decisions": [
+        {
+          "question": "Do you need a CRM at all?",
+          "rule": "Below roughly one hundred and fifty active accounts with a single seller, a table with next-action dates outperforms any CRM, because you will actually update it. Buy a CRM when a second person touches the pipeline, when a shared inbox matters, or when email and calendar sync saves more than the licence costs. That is usually the point where you hire help, not before.",
+          "consequence": "Buying early costs money and a week of setup; not buying at all costs deals you forget to follow up."
+        },
+        {
+          "question": "Should you publish a price or hold it for the call?",
+          "rule": "Publish a starting range on your site, then quote the exact price after the diagnostic. A range filters out buyers who cannot afford you without wasting a call; an exact price before discovery forces you to scope blind.",
+          "consequence": "No range means more calls with unqualified buyers. Only a range means less negotiating room on the call."
+        },
+        {
+          "question": "When do you conclude outbound is not working?",
+          "rule": "Two hundred contacts with under two percent reply means the list or the offer is wrong, not the copy. Change one of those two before touching the wording again.",
+          "consequence": "Rewriting copy against a bad list is the most common way founders spend three months learning nothing."
+        }
+      ],
+      "needs": [
+        {
+          "need": "Track fifty named accounts with a next-action date",
+          "options": [
+            {
+              "kind": "paid",
+              "pick": "Pipedrive or HubSpot Starter",
+              "why": "Email sync, reminders and a mobile app you will actually use in the ten minutes between calls.",
+              "cost_model": "per seat, monthly, tier rises with automation features",
+              "hidden_cost": "Setup time and the temptation to model stages you do not have",
+              "confidence": "high"
+            },
+            {
+              "kind": "open-source",
+              "pick": "Twenty or EspoCRM, self-hosted",
+              "why": "Data stays on hardware you control and per-seat cost disappears. Worth it if you already run a server.",
+              "cost_model": "free licence, your server, your upgrades",
+              "hidden_cost": "Backups, upgrades, and the week you will spend on email sync that does not just work",
+              "confidence": "medium"
+            },
+            {
+              "kind": "build",
+              "pick": "A single table plus an LLM drafting the follow-ups",
+              "feasibility": "high",
+              "effort": "One to two days",
+              "what_breaks": "Two-way email and calendar sync, deduplication, multi-user permissions, and the mobile view you will want at the exact moment you cannot have it.",
+              "confidence": "high"
+            }
+          ],
+          "verdict": "Build it while you are the only seller. Move to a paid CRM the week a second person needs access, not before."
+        },
+        {
+          "need": "Send cold email without wrecking your domain",
+          "options": [
+            {
+              "kind": "paid",
+              "pick": "A sending tool with its own warmed infrastructure",
+              "why": "Deliverability is the whole product. Shared IPs, warmup and bounce handling are the reason to pay.",
+              "cost_model": "monthly, priced by mailbox and volume",
+              "hidden_cost": "Extra domains for cold outreach, because you should not burn the one your clients email you on",
+              "confidence": "high"
+            },
+            {
+              "kind": "open-source",
+              "pick": "Self-hosted MTA on your own IP",
+              "why": "Total control, and the only way to keep volumes private.",
+              "cost_model": "server plus IP reputation work",
+              "hidden_cost": "Blocklist management. At low volume your reputation never warms and every message lands in spam.",
+              "confidence": "medium"
+            },
+            {
+              "kind": "build",
+              "pick": "Script plus SMTP relay",
+              "feasibility": "low",
+              "effort": "A weekend to send, months to land in inboxes",
+              "what_breaks": "Deliverability, unsubscribe handling, bounce loops and abuse response. The code is trivial; the reputation is not.",
+              "confidence": "high"
+            }
+          ],
+          "verdict": "Never build the sending layer. Build the list and the copy, rent the delivery."
+        }
+      ],
+      "anti_patterns": [
+        "Buying a CRM before the first ten clients, then spending two weeks configuring pipelines instead of sending messages.",
+        "Sending to a scraped list of two thousand. The reply rate collapses and the domain gets burned for the accounts that mattered.",
+        "Attaching a deck to the first touch. It answers questions the buyer has not asked yet.",
+        "Following up with no new information, four times, and concluding outbound does not work."
+      ]
+    },
+    {
+      "id": "content-led-demand-niche-service",
+      "title": "Content-led demand for a niche service",
+      "function": "marketing",
+      "pipeline": "Inbound, long consideration, 1,000 to 5,000 per engagement or a low-priced product",
+      "audience": "A one-person business whose buyer researches before they buy, and who can be found by a specific question.",
+      "outcome": "A small set of decision pages that rank, get cited by assistants, and convert into conversations.",
+      "stages": ["0-to-1", "1-to-10"],
+      "countries": ["US", "GB", "CA", "AU"],
+      "reviewed": "2026-12-31",
+      "time_to_first_result": "8 to 16 weeks before the first qualified inbound conversation",
+      "steps": [
+        {
+          "n": 1,
+          "name": "Pick one question the buyer types before they know you exist",
+          "what": "Not a topic, a question with a decision attached: which tool, which structure, whether to hire, how much to charge. One cluster for ninety days. A blog with twelve topics is a hobby with metadata.",
+          "artifact": "One question, the five sub-questions under it, and the search intent each one carries.",
+          "time": "Two hours",
+          "kill": "If you cannot name the decision the reader is trying to make, the page has no job."
+        },
+        {
+          "n": 2,
+          "name": "Answer it as a decision page, not an article",
+          "what": "Options, the criteria that actually separate them, a verdict for a named situation, and a date on every fact. A page that lists twelve tools with no verdict is a directory; directories do not earn trust.",
+          "artifact": "One page with: the situation, the options, the criteria, the verdict, the caveats.",
+          "time": "Half a day per page",
+          "kill": "If the verdict would be the same for every reader, you have not segmented the situation."
+        },
+        {
+          "n": 3,
+          "name": "Make the page readable by an assistant, not just a browser",
+          "what": "A markdown twin, a factual summary written for models, dated verification, and permalinks that machines can follow. Assistants increasingly answer the question before the reader opens a tab, so the page has to be quotable.",
+          "artifact": "Markdown twin, structured data, and one paragraph that states the facts plainly.",
+          "time": "One hour per page",
+          "kill": "If an assistant could cite your page and still get the answer wrong, the facts are buried in prose."
+        },
+        {
+          "n": 4,
+          "name": "Distribute in two places for ninety days",
+          "what": "Two channels, chosen because the buyer is already there, not because they are fun. Publish, then repurpose once per piece into the second channel. Consistency beats reach at this size.",
+          "artifact": "A ninety-day schedule with one piece per week and its repurposing.",
+          "time": "Two hours a week",
+          "kill": "If the channel has no record of sending you a single visitor in six weeks, drop it and keep the one that does."
+        },
+        {
+          "n": 5,
+          "name": "Convert with one offer per page",
+          "what": "Every page ends with the same single next step, chosen for that page's reader: a template, a call, a tool. No popups, no exit intent, no email gate on the answer itself.",
+          "artifact": "One call to action per page, matched to the decision on that page.",
+          "time": "Fifteen minutes per page",
+          "kill": "If two offers compete on one page, neither converts."
+        },
+        {
+          "n": 6,
+          "name": "Measure conversations, not sessions",
+          "what": "Track qualified conversations and citations. Pageviews reward the wrong pages, and at this size a hundred readers who are not buyers are worth less than one that books a call.",
+          "artifact": "A weekly count: qualified conversations, citations, pages that produced them.",
+          "time": "Ten minutes a week",
+          "kill": "Three months of publishing with zero qualified conversations means the question is wrong, not the writing."
+        }
+      ],
+      "decisions": [
+        {
+          "question": "How often should you publish?",
+          "rule": "One decision page a week beats five posts a week. Depth compounds because it earns links and citations; volume decays because nobody links to the fourth take on the same topic.",
+          "consequence": "Daily shallow posts train an audience that does not buy. Weekly depth trains one that does."
+        },
+        {
+          "question": "Should you gate the guide to build a list?",
+          "rule": "Never gate the answer. Gate the tool, the template or the dataset. A gated answer gets shared less, cited less and ranks worse, which defeats the reason for writing it.",
+          "consequence": "Gating buys an email list of people who wanted the answer for free, and costs the citations that produce buyers."
+        },
+        {
+          "question": "When is content the wrong channel entirely?",
+          "rule": "When the buyer is a short list of named companies, outbound wins. Content works when many similar buyers share the same question and the answer can be published once.",
+          "consequence": "Writing for fifty known accounts is slow outbound with extra steps."
+        }
+      ],
+      "needs": [
+        {
+          "need": "Send a newsletter or a sequence",
+          "options": [
+            {
+              "kind": "paid",
+              "pick": "beehiiv or Kit",
+              "why": "Deliverability, unsubscribe handling and a referral loop are the product. You are renting inbox placement.",
+              "cost_model": "monthly, tiered by subscriber count",
+              "hidden_cost": "The list is portable but the reputation is not; leaving costs deliverability",
+              "confidence": "high"
+            },
+            {
+              "kind": "open-source",
+              "pick": "Listmonk, self-hosted",
+              "why": "Cheap, private, and fine once you have a warmed IP and a small list.",
+              "cost_model": "free licence plus a server",
+              "hidden_cost": "IP reputation, bounce processing, and the day the queue jams",
+              "confidence": "medium"
+            },
+            {
+              "kind": "build",
+              "pick": "SMTP plus templates and a suppression table",
+              "feasibility": "medium",
+              "effort": "Two days to send, weeks to deliver reliably",
+              "what_breaks": "Deliverability, one-click unsubscribe, DMARC alignment, abuse complaints. The sending is easy; being allowed to send is not.",
+              "confidence": "high"
+            }
+          ],
+          "verdict": "Rent delivery until the list pays more than the subscription. Build only the segmentation you actually use."
+        },
+        {
+          "need": "Analytics you can trust",
+          "options": [
+            {
+              "kind": "paid",
+              "pick": "Google Analytics 4",
+              "why": "Free, universal, and everyone knows it. Also the reason half your sessions look like bots.",
+              "cost_model": "free, with consent obligations in the EU and UK",
+              "hidden_cost": "Cookie banners, sampling, and definitions that change under you",
+              "confidence": "medium"
+            },
+            {
+              "kind": "open-source",
+              "pick": "Plausible or Umami, self-hosted",
+              "why": "No cookies, numbers you can explain, and a page view that means a page view.",
+              "cost_model": "free licence plus a server",
+              "hidden_cost": "You own the uptime and the upgrades",
+              "confidence": "high"
+            },
+            {
+              "kind": "build",
+              "pick": "One events table and a weekly query",
+              "feasibility": "high",
+              "effort": "Half a day",
+              "what_breaks": "Bot filtering, consent handling, and every dashboard someone will ask for later.",
+              "confidence": "high"
+            }
+          ],
+          "verdict": "Build the five numbers you actually decide on. Rent anything that needs bot filtering or consent flows."
+        }
+      ],
+      "anti_patterns": [
+        "Twelve topics in month one, none of them a question a buyer types.",
+        "A tools directory with no verdict, which is the most common way to look like everyone else.",
+        "Gating the answer and wondering why nobody links to it.",
+        "Celebrating traffic while the calendar stays empty."
+      ]
+    },
+    {
+      "id": "ship-a-paid-mvp-solo",
+      "title": "Ship a paid MVP as one person",
+      "function": "software",
+      "pipeline": "A paid product, self-serve or light-touch sales, built and operated by one person",
+      "audience": "A solo founder or operator who can build, and whose main risk is building the wrong thing for six months.",
+      "outcome": "A live product that takes money, with a kill date and a minimum viable feature set.",
+      "stages": ["0-to-1"],
+      "countries": ["US", "GB", "CA", "AU"],
+      "reviewed": "2026-12-31",
+      "time_to_first_result": "4 to 8 weeks to a chargeable version",
+      "steps": [
+        {
+          "n": 1,
+          "name": "Cut to one job and one buyer",
+          "what": "A ten-line spec: who pays, what they get, what triggers them to need it, what they do today instead. Anything not in those ten lines is not in the MVP.",
+          "artifact": "A ten-line spec you could hand to a stranger.",
+          "time": "Two hours",
+          "kill": "If the spec needs a second buyer type to make the economics work, you have two products."
+        },
+        {
+          "n": 2,
+          "name": "Build the thinnest path to a chargeable transaction",
+          "what": "Not the onboarding, not the settings, not the dashboard. The path from stranger to paid, and nothing else. The first version can be manual behind the curtain.",
+          "artifact": "One flow, end to end, with a real payment.",
+          "time": "Two to four weeks",
+          "kill": "If the flow cannot be described in five steps, it has already grown."
+        },
+        {
+          "n": 3,
+          "name": "Take the boring infrastructure",
+          "what": "One framework, one managed Postgres, one deploy target, one place for secrets. Every novel choice at this stage is a cost you pay at 2am when it breaks alone.",
+          "artifact": "A deployment you can reproduce from scratch in an hour.",
+          "time": "A day",
+          "kill": "If restoring the database requires a runbook you have not written, you are not done."
+        },
+        {
+          "n": 4,
+          "name": "Add identity last",
+          "what": "Single tenant first, or magic links. Twenty accounts do not need roles, teams, invitations and SSO. Adding auth before demand is how solo founders spend their month on password reset emails.",
+          "artifact": "A login that produces an account and nothing more.",
+          "time": "Half a day",
+          "kill": "If you are designing a permissions matrix before the first paying customer, stop."
+        },
+        {
+          "n": 5,
+          "name": "Charge from day one",
+          "what": "A free tier only if it recruits paying users. Otherwise a trial with a card, or a paid pilot. Free users who would never pay produce feedback that points the product the wrong way.",
+          "artifact": "A live checkout and an invoice that looks professional.",
+          "time": "Half a day",
+          "kill": "If nobody pays in eight weeks of asking, the problem is not expensive enough yet."
+        },
+        {
+          "n": 6,
+          "name": "Instrument three events and ignore the rest",
+          "what": "Signup, first value moment, payment. Everything else is a dashboard you will not read. Three events tell you where the flow leaks.",
+          "artifact": "Three events with timestamps, and one weekly query.",
+          "time": "Two hours",
+          "kill": "If you cannot answer where the flow leaks, you have no instrumentation, only analytics."
+        },
+        {
+          "n": 7,
+          "name": "Write the kill date before launch",
+          "what": "A date and a number: for example, twenty paying customers or six months, whichever comes first. Written down before launch, because after launch every week feels like it is about to turn.",
+          "artifact": "A one-line commitment with a date and a threshold.",
+          "time": "Ten minutes",
+          "kill": "No kill criteria means the decision gets made for you, by running out of money."
+        }
+      ],
+      "decisions": [
+        {
+          "question": "Build custom, or assemble no-code?",
+          "rule": "No-code when the product is a form plus a database plus a notification and the buyer does not care how it works. Custom when the product is the workflow itself, or when per-seat pricing on the no-code stack exceeds what you charge.",
+          "consequence": "No-code debt arrives as a rebuild at the worst moment. Custom debt arrives as a month with no customers."
+        },
+        {
+          "question": "Magic link or passwords?",
+          "rule": "Magic links for low-frequency B2B tools, passwords or OAuth for anything used daily. Every auth feature you add before revenue is a week you did not spend on distribution.",
+          "consequence": "Clever auth does not create demand. Missing password reset does create churn."
+        },
+        {
+          "question": "How do you know it is working?",
+          "rule": "Twenty paying customers, or three months of consistent usage by five accounts you did not personally recruit. Anything else is friends being kind.",
+          "consequence": "Without a number, the product lives on hope and the kill decision never gets made."
+        }
+      ],
+      "needs": [
+        {
+          "need": "Authentication",
+          "options": [
+            {
+              "kind": "paid",
+              "pick": "Clerk, Auth0 or Supabase Auth",
+              "why": "Password reset, sessions, MFA and the security work you will not do properly alone.",
+              "cost_model": "free tier then per monthly active user",
+              "hidden_cost": "Migration friction once users exist; auth is the hardest thing to move later",
+              "confidence": "high"
+            },
+            {
+              "kind": "open-source",
+              "pick": "Keycloak or Ory, self-hosted",
+              "why": "Standards-based and free, with enterprise-shaped complexity you may not need.",
+              "cost_model": "free licence plus a server",
+              "hidden_cost": "Upgrades, configuration and a second system to keep alive",
+              "confidence": "medium"
+            },
+            {
+              "kind": "build",
+              "pick": "Signed session cookies with a magic link",
+              "feasibility": "high",
+              "effort": "Half a day",
+              "what_breaks": "Password reset, MFA, account takeover handling, session revocation, and anything an enterprise buyer asks about in a security review.",
+              "confidence": "high"
+            }
+          ],
+          "verdict": "Build the session, rent the rest the moment a buyer asks about security. Magic link is enough until it is not."
+        },
+        {
+          "need": "Billing and subscriptions",
+          "options": [
+            {
+              "kind": "paid",
+              "pick": "Stripe or Paddle",
+              "why": "Tax, dunning, disputes and receipts are the product. Paddle also acts as merchant of record, which removes a tax registration problem for a solo seller.",
+              "cost_model": "percentage per transaction plus fixed fee",
+              "hidden_cost": "Merchant of record takes more per sale but removes compliance work",
+              "confidence": "high"
+            },
+            {
+              "kind": "open-source",
+              "pick": "Lago or Hyperswitch, self-hosted",
+              "why": "Usage metering and multi-provider routing without per-transaction pricing on the billing layer.",
+              "cost_model": "free licence plus infrastructure",
+              "hidden_cost": "You still need a payment processor underneath, and reconciliation becomes your job",
+              "confidence": "medium"
+            },
+            {
+              "kind": "build",
+              "pick": "Invoices plus a webhook handler",
+              "feasibility": "low",
+              "effort": "A week to look correct, longer to be correct",
+              "what_breaks": "Proration, failed payments, disputes, strong customer authentication, tax, refunds and the accounting you will hand to an accountant later.",
+              "confidence": "high"
+            }
+          ],
+          "verdict": "Never build billing. Build the pricing page; rent everything behind it."
+        },
+        {
+          "need": "Transactional email",
+          "options": [
+            {
+              "kind": "paid",
+              "pick": "Resend or Postmark",
+              "why": "Inbox placement for receipts, invites and password resets, with bounce and complaint handling.",
+              "cost_model": "monthly, tiered by volume",
+              "hidden_cost": "Separate domain from your marketing list so a campaign cannot hurt receipts",
+              "confidence": "high"
+            },
+            {
+              "kind": "open-source",
+              "pick": "Postal or Listmonk",
+              "why": "Fine at low volume on a warmed IP you control.",
+              "cost_model": "free licence plus a server",
+              "hidden_cost": "Reputation management, blocklists, and delivery debugging at the worst time",
+              "confidence": "medium"
+            },
+            {
+              "kind": "build",
+              "pick": "Direct SMTP",
+              "feasibility": "low",
+              "effort": "An hour to send, then the deliverability problem begins",
+              "what_breaks": "SPF, DKIM, DMARC, IP reputation, complaint loops. Receipts silently landing in spam is a support burden you cannot see.",
+              "confidence": "high"
+            }
+          ],
+          "verdict": "Rent transactional email from the first user. It is the cheapest insurance in the stack."
+        }
+      ],
+      "anti_patterns": [
+        "Six weeks of settings screens before the first chargeable flow works.",
+        "A free tier that attracts people who will never pay, then optimising for them.",
+        "Building auth, billing or email because they felt like the interesting parts.",
+        "No kill date, so the decision to stop gets made by the calendar instead of by you."
+      ]
+    }
+  ]
+}

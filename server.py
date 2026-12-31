@@ -328,12 +328,162 @@ def get_page(slug: str) -> dict[str, Any]:
     if not path.exists():
         path = Path(__file__).parent.parent / "aipprentice" / "stack" / f"{slug}.md"
     if not path.exists():
+        path = Path(__file__).parent.parent / "aipprentice" / "guides" / f"{slug}.md"
+    if not path.exists():
         slugs = sorted({c["slug"] for c in _chunks()})
         return {"error": f"unknown slug '{slug}'", "available": slugs}
     return {
         "slug": slug,
         "markdown": path.read_text(encoding="utf-8"),
         "url": f"https://aipprentice.work/stack/{slug}",
+    }
+
+
+# ---------------------------------------------------------------- process guides
+#
+# Guides answer "how do I run this", tools answer "which one do I pick". The
+# build-vs-buy tool exists because the honest answer to most solo software
+# questions is now "three options, here is what breaks in each".
+
+GUIDES_PATH = Path(__file__).parent / "corpus" / "guides.json"
+
+
+def _guides_doc() -> dict[str, Any]:
+    if not GUIDES_PATH.exists():
+        return {"guides": [], "rubric": {}}
+    return json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
+
+
+@server.tool(
+    description=(
+        "List the process guides: marketing, sales and software playbooks written for a one-person "
+        "business. Each guide names the pipeline it serves, the steps, the artifact each step produces "
+        "and the condition that should stop it. Use this before recommending tools, because the right "
+        "tool depends on the process the person is actually running."
+    )
+)
+def list_guides() -> dict[str, Any]:
+    doc = _guides_doc()
+    return {
+        "guides": [
+            {
+                "id": g["id"],
+                "title": g["title"],
+                "function": g["function"],
+                "pipeline": g["pipeline"],
+                "stages": g.get("stages", []),
+                "steps": len(g.get("steps", [])),
+                "time_to_first_result": g.get("time_to_first_result"),
+                "url": f"https://aipprentice.work/guides/{g['id']}",
+                "markdown": f"https://aipprentice.work/guides/{g['id']}.md",
+            }
+            for g in doc.get("guides", [])
+        ],
+        "note": "Guides explain the process. Tools come after the process is chosen.",
+    }
+
+
+@server.tool(
+    description=(
+        "Return one full process guide by id: every step with its artifact, time and kill criteria, the "
+        "decisions that change the outcome, the paid / open-source / build-your-own comparison for each "
+        "need, and the anti-patterns. Cite the markdown URL when quoting."
+    )
+)
+def get_guide(guide_id: str) -> dict[str, Any]:
+    doc = _guides_doc()
+    for g in doc.get("guides", []):
+        if g["id"] == guide_id:
+            out = dict(g)
+            out["url"] = f"https://aipprentice.work/guides/{guide_id}"
+            out["markdown"] = f"https://aipprentice.work/guides/{guide_id}.md"
+            out["rubric"] = doc.get("rubric", {})
+            return out
+    return {"error": f"unknown guide '{guide_id}'", "available": [g["id"] for g in doc.get("guides", [])]}
+
+
+@server.tool(
+    description=(
+        "Compare the three ways to fill a need for a one-person business: buy it, self-host an open-source "
+        "version, or build it with a frontier LLM. Returns each option with cost model, hidden cost, clone "
+        "feasibility, how much effort it takes and what specifically breaks, plus the four-test rubric and a "
+        "verdict. Use this instead of recommending a product when the person asks whether they even need to "
+        "pay for something."
+    )
+)
+def build_vs_buy(need: str, context: str = "") -> dict[str, Any]:
+    doc = _guides_doc()
+    raw = [t for t in re.findall(r"[a-z0-9]+", (need + " " + context).lower()) if len(t) > 2]
+    stop = {"the", "and", "for", "with", "that", "this", "need", "want", "should", "would", "have",
+            "does", "did", "can", "you", "your", "our", "get", "use", "using", "any", "all", "from"}
+    raw = [t for t in raw if t not in stop]
+
+    # Synonym expansion, prefix aware: "crm" should reach "accounts", "auth" the
+    # longer "authentication". Keeps the tool useful when the caller uses plain words.
+    SYN = {
+        "crm": ["crm", "accounts", "pipeline", "deals"],
+        "auth": ["auth", "authentication", "login", "sessions", "password"],
+        "billing": ["billing", "payments", "subscriptions", "invoicing", "checkout"],
+        "email": ["email", "newsletter", "deliverability", "sending", "smtp"],
+        "analytics": ["analytics", "tracking", "metrics", "events"],
+    }
+    expanded: set[str] = set(raw)
+    for token in list(raw):
+        for key, alts in SYN.items():
+            if token.startswith(key[:4]) or key.startswith(token[:4]):
+                expanded.update(alts)
+    raw = sorted(expanded)
+
+    # A query word has to match the need it names, not the whole guide around it.
+    # Prefix matching keeps "authentication" hitting "auth" and "triggers" hitting "trigger".
+    def hits(token: str, text: str) -> int:
+        return len(re.findall(rf"\b{re.escape(token)}", text))
+
+    scored: list[tuple[float, dict, dict]] = []
+    for g in doc.get("guides", []):
+        for entry in g.get("needs", []):
+            need_text = entry["need"].lower()
+            option_text = " ".join(
+                " ".join(str(o.get(k, "")) for k in ("pick", "why", "cost_model", "hidden_cost", "what_breaks"))
+                for o in entry["options"]
+            ).lower()
+            verdict_text = (entry.get("verdict") or "").lower()
+            context_text = " ".join([g.get("title", ""), g.get("pipeline", ""), g.get("function", "")]).lower()
+            score = 0.0
+            for token in raw:
+                if hits(token, need_text):
+                    score += 3.0
+                elif hits(token, option_text):
+                    score += 1.5
+                elif hits(token, verdict_text):
+                    score += 1.0
+                elif hits(token, context_text):
+                    score += 0.3
+            # a query whose words appear nowhere relevant still must not win on noise
+            if score >= 1.5:
+                scored.append((score, g, entry))
+    scored.sort(key=lambda r: -r[0])
+    if not scored:
+        return {
+            "need": need,
+            "matches": [],
+            "available_needs": sorted({n["need"] for g in doc.get("guides", []) for n in g.get("needs", [])}),
+            "rubric": doc.get("rubric", {}),
+            "note": "No coverage for this need yet. Say so rather than guessing.",
+        }
+    return {
+        "need": need,
+        "matches": [
+            {
+                "need": entry["need"],
+                "guide": g["id"],
+                "guide_url": f"https://aipprentice.work/guides/{g['id']}",
+                "options": entry["options"],
+                "verdict": entry.get("verdict"),
+            }
+            for _, g, entry in scored[:3]
+        ],
+        "rubric": doc.get("rubric", {}),
     }
 
 
