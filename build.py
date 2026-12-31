@@ -25,7 +25,7 @@ PAGES_DIR = ROOT / "pages"
 BASE = "https://aipprentice.work"
 TODAY = date.today().isoformat()
 
-CSS = "/assets/site.css"
+CSS = "/assets/site.css?v=20261231a"
 GTAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-B0G6M3JYNZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
